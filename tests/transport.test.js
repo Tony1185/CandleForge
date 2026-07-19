@@ -5,7 +5,7 @@ import {
   createReadOnlyTransport,
   MarketDataTransportError,
   retryDelayMs
-} from '../src/market-data/transport.js';
+} from '@candleforge/market-data/transport.js';
 
 /** @param {string} name */
 const fixture = (name) =>

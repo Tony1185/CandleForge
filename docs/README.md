@@ -36,6 +36,8 @@ Planning text does not prove implementation. Source, tests, migrations, runtime 
 | [`SELF_HOSTING_AND_SECURITY.md`](SELF_HOSTING_AND_SECURITY.md)   | Deployment, owner access, secrets, backups, and operations   |
 | [`DELIVERY.md`](DELIVERY.md)                                     | OpenCode release plan and task status                        |
 | [`ACCEPTANCE.md`](ACCEPTANCE.md)                                 | Completion and release gates                                 |
+| [`CI.md`](CI.md)                                                 | CI workflow, local parity commands, and remote merge policy  |
+| [`adr/README.md`](adr/README.md)                                 | Approved technology decisions and dependency pins            |
 | [`evidence/README.md`](evidence/README.md)                       | Task and release validation evidence                         |
 | [`history/README.md`](history/README.md)                         | Archived-document manifest                                   |
 
@@ -68,5 +70,9 @@ After implementation, OpenCode records validation evidence and updates statuses 
 ## Delivery Traceability
 
 - R0 / CF-00-CF-01: establish the documentation system and validated Git baseline
+- R0 / CF-02: npm workspace migration verified; capability status remains unchanged
+- R0 / CF-03: shared contract and compatibility bridge verified
+- R0 / CF-04: technology ADR and dependency approval verified
+- R0 / CF-05: CI validation and required-check implementation complete; remote enforcement pending
 - Every release R1-R11: update active documents before implementation
 - R11 / CF-89: final acceptance audit against this precedence model

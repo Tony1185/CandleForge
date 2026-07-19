@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "../../.tsbuild/market-data",
+    "rootDir": "src",
+    "tsBuildInfoFile": "../../.tsbuild/market-data.tsbuildinfo"
+  },
+  "include": ["src/**/*.js"],
+  "references": [{ "path": "../contracts" }]
+}

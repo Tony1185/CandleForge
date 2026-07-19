@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "../.tsbuild/tests",
+    "rootDir": ".",
+    "tsBuildInfoFile": "../.tsbuild/tests.tsbuildinfo"
+  },
+  "include": ["**/*.js"],
+  "references": [{ "path": "../packages/contracts" }, { "path": "../packages/market-data" }]
+}

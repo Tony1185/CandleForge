@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { aggregateCandles, utcAggregationBucketStart } from '../src/market-data/aggregation.js';
+import {
+  aggregateCandles,
+  utcAggregationBucketStart
+} from '@candleforge/market-data/aggregation.js';
 
-/** @typedef {import('../src/market-data/contracts.js').Candle} Candle */
+/** @typedef {import('@candleforge/market-data/contracts.js').Candle} Candle */
 
 /** @param {number} openTimeUtcMs @param {Partial<Candle>} overrides @returns {Candle} */
 function hourlyCandle(openTimeUtcMs, overrides = {}) {

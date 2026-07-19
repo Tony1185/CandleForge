@@ -18,6 +18,8 @@ The initial supported deployment is one CandleForge instance for one owner. It r
 
 Container deployment is the primary documented path. Native development remains supported. Production provider and alert workers must continue running while the browser is closed.
 
+PostgreSQL 18.4, Fastify 5.10.0, Kysely 0.29.4, and pg-boss 12.26.1 are approved target pins in [`adr/0002-api-data-jobs.md`](adr/0002-api-data-jobs.md). They are not installed or deployment-ready until their R1 and R10 acceptance gates pass.
+
 ## Single-Owner Identity
 
 - One owner principal, no public registration, invitations, teams, or collaboration

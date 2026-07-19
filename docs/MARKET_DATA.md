@@ -134,8 +134,15 @@ Browser stream candle events carry full identity, full candle revision, and seri
 - Browser CORS and provider-rate dependence
 - Missing durable snapshots and retention
 
+Decimal.js 10.6.0 is the approved future arithmetic dependency in [`adr/0004-contracts-and-decimals.md`](adr/0004-contracts-and-decimals.md). JavaScript `Number` aggregation remains a visible prototype limitation until CF-08 proves canonical decimal arithmetic.
+
+## Current Workspace Boundary
+
+CF-02 places the existing provider parsing, aggregation, quality, historical, stream, timeframe, transport, and candle modules in `packages/market-data`. The package remains framework-independent and keeps the prototype behavior unchanged. CF-03 adds V1 validation and a tested compatibility bridge around the current flat candle shape. It does not claim the future `CandleV2` fields or decimal-arithmetic policy.
+
 ## Delivery Traceability
 
+- R0 / CF-02: framework-independent market-data workspace package with behavior preserved
 - R0 / CF-03: shared source, decimal, and timeframe contracts
 - R1 / CF-06-CF-17: CandleV2, timeframes, decimals, adapters, lifecycle, persistence, worker, API, and cutover
 - R3 / CF-30-CF-31: chart quality and volume projections

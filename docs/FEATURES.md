@@ -7,34 +7,38 @@ Release authority: [`DELIVERY.md`](DELIVERY.md)
 
 This ledger separates target scope from current evidence. A planned document is not implementation. Change a capability to `verified` only after its gates in [`ACCEPTANCE.md`](ACCEPTANCE.md) pass and evidence is linked.
 
+## R0 Packaging State
+
+CF-02 moved the existing Vite shell and market-data modules into workspace boundaries without changing capability status. The migration evidence is recorded in [`evidence/R0-CF-02.md`](evidence/R0-CF-02.md). CF-03 adds validated V1 boundaries and a current-candle compatibility bridge without changing market-data capability status; evidence is recorded in [`evidence/R0-CF-03.md`](evidence/R0-CF-03.md). CF-04 technology pins are verified decision evidence in [`adr/README.md`](adr/README.md) and do not change capability status. CF-05 CI implementation is documented in [`CI.md`](CI.md); remote required-check enforcement remains pending.
+
 ## Status Summary
 
-| ID        | Capability                                | Current status | Target release | Evidence or current limitation                                        |
-| --------- | ----------------------------------------- | -------------- | -------------- | --------------------------------------------------------------------- |
-| DATA-01   | Binance USD-M catalog and candles         | partial        | R1             | Public REST and stream adapters exist in `src/market-data/`           |
-| DATA-02   | OKX swap catalog and candles              | partial        | R1             | Public REST, stream parsing, and local 8h aggregation exist           |
-| DATA-03   | Durable normalized market data            | planned        | R1             | Current state is browser memory only                                  |
-| DATA-04   | Provider recovery and quality evidence    | partial        | R1             | Basic reconnect, one-page catch-up, gaps, and reconciliation exist    |
-| CHART-01  | Interactive candlesticks                  | partial        | R3             | Static SVG candles exist; no viewport interaction                     |
-| CHART-02  | Volume                                    | partial        | R3             | Basic directional histogram exists; unit semantics are incomplete     |
-| CHART-03  | Crosshair, pan, zoom, and autoscale       | planned        | R3             | Toolbar selection is not chart interaction                            |
-| DISC-01   | Ranked symbol search                      | partial        | R4             | Current normalized-ID datalist is not ranked or fuzzy                 |
-| DISC-02   | Persistent watchlists                     | partial        | R4             | Four fixed rows exist; CRUD, ordering, quotes, and persistence do not |
-| WORK-01   | Persistent workspaces                     | planned        | R4             | Current controls are disabled                                         |
-| STUDY-01  | Built-in indicators                       | planned        | R5             | Current controls are disabled                                         |
-| DRAW-01   | Technical drawing tools                   | planned        | R6             | Current rail is a truthful unavailable-state shell                    |
-| STRAT-01  | Versioned strategy registry               | planned        | R7             | No strategy runtime exists                                            |
-| STRAT-02  | Strategy overlays                         | planned        | R7             | No analysis runner or visualization contract exists                   |
-| TEST-01   | Deterministic single-series backtesting   | planned        | R7             | Complete-candle predicate exists, not an engine                       |
-| REPORT-01 | Strategy reports and exports              | planned        | R7             | No report records or formulas exist                                   |
-| MARK-01   | Historical order, fill, and trade markers | planned        | R7             | Current chart markers are data-quality evidence only                  |
-| MTF-01    | Multi-timeframe testing                   | planned        | R8             | UI can switch one timeframe; no synchronized evaluation exists        |
-| BATCH-01  | Independent multi-symbol batch testing    | planned        | R8             | No matrix coordinator exists                                          |
-| PORT-01   | Shared-capital portfolio testing          | planned        | R8             | No shared clock, capital, or exposure model exists                    |
-| ALERT-01  | In-app alerts                             | planned        | R9             | No durable rules, events, or alert center exists                      |
-| HOOK-01   | Signed webhook delivery                   | planned        | R9             | No endpoint, dispatcher, or delivery evidence exists                  |
-| OPS-01    | Single-user self-hosting                  | planned        | R10            | Current Vite prototype has no API, worker, database, or owner auth    |
-| QA-01     | Release-grade validation                  | partial        | R11            | Unit and mocked E2E suites exist; CI omits E2E and hardening suites   |
+| ID        | Capability                                | Current status | Target release | Evidence or current limitation                                                       |
+| --------- | ----------------------------------------- | -------------- | -------------- | ------------------------------------------------------------------------------------ |
+| DATA-01   | Binance USD-M catalog and candles         | partial        | R1             | Public REST and stream adapters exist in `packages/market-data/`                     |
+| DATA-02   | OKX swap catalog and candles              | partial        | R1             | Public REST, stream parsing, and local 8h aggregation exist                          |
+| DATA-03   | Durable normalized market data            | planned        | R1             | Current state is browser memory only                                                 |
+| DATA-04   | Provider recovery and quality evidence    | partial        | R1             | Basic reconnect, one-page catch-up, gaps, and reconciliation exist                   |
+| CHART-01  | Interactive candlesticks                  | partial        | R3             | Static SVG candles exist; no viewport interaction                                    |
+| CHART-02  | Volume                                    | partial        | R3             | Basic directional histogram exists; unit semantics are incomplete                    |
+| CHART-03  | Crosshair, pan, zoom, and autoscale       | planned        | R3             | Toolbar selection is not chart interaction                                           |
+| DISC-01   | Ranked symbol search                      | partial        | R4             | Current normalized-ID datalist is not ranked or fuzzy                                |
+| DISC-02   | Persistent watchlists                     | partial        | R4             | Four fixed rows exist; CRUD, ordering, quotes, and persistence do not                |
+| WORK-01   | Persistent workspaces                     | planned        | R4             | Current controls are disabled                                                        |
+| STUDY-01  | Built-in indicators                       | planned        | R5             | Current controls are disabled                                                        |
+| DRAW-01   | Technical drawing tools                   | planned        | R6             | Current rail is a truthful unavailable-state shell                                   |
+| STRAT-01  | Versioned strategy registry               | planned        | R7             | No strategy runtime exists                                                           |
+| STRAT-02  | Strategy overlays                         | planned        | R7             | No analysis runner or visualization contract exists                                  |
+| TEST-01   | Deterministic single-series backtesting   | planned        | R7             | Complete-candle predicate exists, not an engine                                      |
+| REPORT-01 | Strategy reports and exports              | planned        | R7             | No report records or formulas exist                                                  |
+| MARK-01   | Historical order, fill, and trade markers | planned        | R7             | Current chart markers are data-quality evidence only                                 |
+| MTF-01    | Multi-timeframe testing                   | planned        | R8             | UI can switch one timeframe; no synchronized evaluation exists                       |
+| BATCH-01  | Independent multi-symbol batch testing    | planned        | R8             | No matrix coordinator exists                                                         |
+| PORT-01   | Shared-capital portfolio testing          | planned        | R8             | No shared clock, capital, or exposure model exists                                   |
+| ALERT-01  | In-app alerts                             | planned        | R9             | No durable rules, events, or alert center exists                                     |
+| HOOK-01   | Signed webhook delivery                   | planned        | R9             | No endpoint, dispatcher, or delivery evidence exists                                 |
+| OPS-01    | Single-user self-hosting                  | planned        | R10            | Current Vite prototype has no API, worker, database, or owner auth                   |
+| QA-01     | Release-grade validation                  | partial        | R11            | CF-05 CI is implemented; remote required-check proof and R11 hardening suites remain |
 
 ## Target Coverage
 
@@ -106,7 +110,7 @@ Portfolio mode runs synchronized symbols with shared cash, equity, allocation, e
 
 | Capability group                  | Release | Tasks       |
 | --------------------------------- | ------- | ----------- |
-| Governance and contracts          | R0      | CF-00-CF-05 |
+| Foundation, workspace, contracts  | R0      | CF-00-CF-05 |
 | Market data                       | R1      | CF-06-CF-17 |
 | Web/API migration                 | R2      | CF-18-CF-23 |
 | Interactive chart and volume      | R3      | CF-24-CF-32 |

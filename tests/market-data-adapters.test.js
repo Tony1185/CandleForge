@@ -12,8 +12,8 @@ import {
   parsePublicCandleStreamMessage,
   parseOkxCandle,
   parseOkxInstrument
-} from '../src/market-data/adapters.js';
-import { createReadOnlyTransport } from '../src/market-data/transport.js';
+} from '@candleforge/market-data/adapters.js';
+import { createReadOnlyTransport } from '@candleforge/market-data/transport.js';
 
 /** @param {string} name */
 const fixture = (name) =>

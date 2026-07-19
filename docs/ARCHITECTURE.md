@@ -1,7 +1,7 @@
 # Architecture
 
 Specification status: authoritative target  
-Implementation status: planned migration from a client-only Vite prototype  
+Implementation status: technology ADR and dependency approval baseline established; client-only Vite prototype retained  
 Last reviewed: 2026-07-19  
 Release authority: [`DELIVERY.md`](DELIVERY.md)
 
@@ -18,6 +18,8 @@ Release authority: [`DELIVERY.md`](DELIVERY.md)
 - Do not add Redis until measured fanout or queue requirements justify it.
 
 Pinned versions and licenses remain R0 acceptance gates. A failed ECharts proof returns the chart workstream to a custom Canvas decision without leaking ECharts types into domain contracts.
+
+Exact approved versions, licenses, alternatives, risks, and fallback gates are maintained in [`adr/README.md`](adr/README.md). A pin is not an installation claim before its named delivery task.
 
 ## Runtime Topology
 
@@ -84,6 +86,8 @@ docs/
 
 Do not add Nx or Turborepo initially. npm workspaces and TypeScript project references are sufficient.
 
+CF-02 establishes only `apps/web` and `packages/market-data`, preserving the current Vite behavior. The remaining apps and packages are later-release targets and must not be scaffolded prematurely.
+
 ## Dependency Rules
 
 - `contracts` imports no application, persistence, provider, UI, or framework code.
@@ -98,6 +102,8 @@ Do not add Nx or Turborepo initially. npm workspaces and TypeScript project refe
 ## Shared Contracts
 
 Boundary payloads use versioned Zod schemas. Domain code uses TypeScript types produced or mirrored from those schemas.
+
+CF-03 establishes `packages/contracts` and a compatibility bridge for the existing flat prototype candle shape. V1 schemas cover identity, decimal strings, timeframes, candles, quality issues, workspace revisions, jobs, and API or WebSocket envelopes. It does not introduce `CandleV2`, provider-wire schemas, persistence models, API routes, worker jobs, or workspace runtime behavior.
 
 Core identities include:
 
@@ -200,7 +206,10 @@ History and stream modes switch together. Browser and API candles must never be 
 
 ## Delivery Traceability
 
-- R0 / CF-02-CF-05: workspace, contracts, infrastructure decisions, and CI
+- R0 / CF-02: npm workspace, project references, `apps/web`, and `packages/market-data`
+- R0 / CF-03: versioned contracts and current market-data compatibility bridge
+- R0 / CF-04: technology ADRs, version pins, licenses, and fallback gates
+- R0 / CF-05: CI
 - R1 / CF-06-CF-17: market-data persistence, worker, API, and fanout
 - R2 / CF-18-CF-23: React migration and provider cutover
 - R3 / CF-24: ECharts proof and adapter decision gate

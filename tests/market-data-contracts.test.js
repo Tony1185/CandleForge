@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { createSeriesKey } from '../src/market-data/contracts.js';
-import { canUseForHistoricalBacktest, normalizeCandleBatch } from '../src/market-data/quality.js';
+import { createSeriesKey } from '@candleforge/market-data/contracts.js';
+import {
+  canUseForHistoricalBacktest,
+  normalizeCandleBatch
+} from '@candleforge/market-data/quality.js';
 import {
   describeTimeframeProvenance,
   getTimeframeCapability,
   utcBucketStart
-} from '../src/market-data/timeframes.js';
+} from '@candleforge/market-data/timeframes.js';
 
 const baseCandle = Object.freeze({
   exchange: 'binance',

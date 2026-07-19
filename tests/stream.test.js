@@ -3,7 +3,7 @@ import {
   assertPublicCandleStreamRequest,
   createPublicCandleStream,
   reconnectDelayMs
-} from '../src/market-data/stream.js';
+} from '@candleforge/market-data/stream.js';
 
 class FakeSocket {
   constructor() {

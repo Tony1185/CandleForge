@@ -1,7 +1,7 @@
 # CandleForge
 
 Specification status: authoritative entrypoint  
-Implementation status: market-data and static-chart prototype  
+Implementation status: npm workspace prototype with versioned contract validation  
 Last reviewed: 2026-07-19  
 Release authority: [`docs/DELIVERY.md`](docs/DELIVERY.md)
 
@@ -11,7 +11,7 @@ The target product covers professional charting workflows without copying Tradin
 
 ## Current State
 
-The current Vite prototype provides partial Binance USD-M and OKX swap catalogs, historical and public-stream candles, source-aware reconciliation, candle-quality diagnostics, static SVG candlesticks, basic volume, basic symbol entry, and a fixed watchlist. It does not yet provide the target full-stack architecture or the planned interactive chart, indicators, drawings, strategies, backtests, reports, durable alerts, webhooks, or multi-series testing.
+The current npm workspace preserves the Vite prototype: partial Binance USD-M and OKX swap catalogs, historical and public-stream candles, source-aware reconciliation, candle-quality diagnostics, static SVG candlesticks, basic volume, basic symbol entry, and a fixed watchlist. Shared V1 contracts validate the existing flat candle boundary through a compatibility bridge. The product does not yet provide the target full-stack architecture or the planned interactive chart, indicators, drawings, strategies, backtests, reports, durable alerts, webhooks, or multi-series testing.
 
 Use [`docs/FEATURES.md`](docs/FEATURES.md) for the evidence-based capability status. Planning documents never count as implementation evidence.
 
@@ -25,6 +25,8 @@ Use [`docs/FEATURES.md`](docs/FEATURES.md) for the evidence-based capability sta
 - ECharts Canvas rendering behind a CandleForge-owned adapter
 - Shared TypeScript contracts with Zod boundary validation
 - Deterministic decimal arithmetic for market and research calculations
+
+Exact target versions, licenses, alternatives, risks, and fallback gates are maintained in [`docs/adr/README.md`](docs/adr/README.md). A documented pin does not mean the dependency is installed before its named delivery task.
 
 ## Non-goals
 
@@ -44,11 +46,12 @@ Use [`docs/FEATURES.md`](docs/FEATURES.md) for the evidence-based capability sta
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): accepted target architecture
 - [`docs/DELIVERY.md`](docs/DELIVERY.md): complete OpenCode release plan
 - [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md): release gates
+- [`docs/adr/README.md`](docs/adr/README.md): approved technology decisions and dependency pins
 - [`docs/evidence/README.md`](docs/evidence/README.md): task and release validation evidence
 
 ## Development
 
-Current prototype commands:
+Root workspace commands:
 
 ```powershell
 npm install
@@ -57,18 +60,33 @@ npm run format:check
 npm run lint
 npm run typecheck
 npm test
+npm run test:unit
+npm run test:integration
 npm run build
 npm run test:e2e
+npm run docs:check
+npm run deps:check
 ```
 
-The workspace and service commands will be added by Release R0. Do not infer future commands from architecture documents before their tasks are implemented.
+`npm run ci` runs the complete local CI sequence. CI details and remote required-check setup are maintained in [`docs/CI.md`](docs/CI.md). Service commands remain unimplemented until their named delivery tasks.
+
+## Workspace Layout
+
+```text
+apps/web/                 Vite workstation shell
+packages/contracts/       versioned Zod boundary contracts and compatibility bridges
+packages/market-data/     framework-independent provider and candle modules
+tests/                    root unit and Playwright suites
+```
+
+TypeScript project references validate each workspace. Declaration-only typecheck output is written to ignored `.tsbuild/`; the production bundle remains in ignored `dist/` for root preview and Playwright.
 
 ## Delivery Traceability
 
 - Release: R0 Foundation and Governance
 - Tasks: CF-00 through CF-05
-- Completed tasks: CF-00 documentation consolidation; CF-01 baseline validation and initial Git commit
-- Next task: CF-02 workspace migration without behavior change
+- Completed tasks: CF-00 documentation consolidation; CF-01 baseline validation and initial Git commit; CF-02 workspace migration without behavior change; CF-03 shared versioned contracts; CF-04 technology ADRs and dependency approval
+- Current task: CF-05 CI implementation complete; remote required-check enforcement pending
 - Entry gate: authoritative documents reviewed before architecture changes
 - Exit evidence: [`docs/DELIVERY.md`](docs/DELIVERY.md) and [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)
 

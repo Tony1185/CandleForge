@@ -3,11 +3,11 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['node_modules/', 'dist/', 'playwright-report/', 'test-results/']
+    ignores: ['node_modules/', 'dist/', 'playwright-report/', 'test-results/', '.tsbuild/']
   },
   js.configs.recommended,
   {
-    files: ['**/*.js'],
+    files: ['**/*.{js,mjs}'],
     languageOptions: {
       ecmaVersion: 'latest',
       globals: {

@@ -1,13 +1,9 @@
 {
-  "include": ["src/**/*", "tests/**/*.js", "vite.config.js"],
-  "compilerOptions": {
-    "allowJs": true,
-    "checkJs": true,
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "noEmit": true,
-    "strict": true,
-    "target": "ES2024",
-    "types": ["node"]
-  }
+  "files": [],
+  "references": [
+    { "path": "./packages/contracts" },
+    { "path": "./packages/market-data" },
+    { "path": "./apps/web" },
+    { "path": "./tests" }
+  ]
 }

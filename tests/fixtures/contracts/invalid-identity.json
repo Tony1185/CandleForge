@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "exchange": "binance",
+  "market": "usdt_swap",
+  "normalizedInstrument": "1000BONK-USDT-PERP",
+  "timeframe": "1h",
+  "dataSourceId": "binance-public-usdm"
+}

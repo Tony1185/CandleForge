@@ -26,11 +26,15 @@ npm run format:check
 npm run lint
 npm run typecheck
 npm test
+npm run test:unit
+npm run test:integration
 npm run build
 npm run test:e2e
+npm run docs:check
+npm run deps:check
 ```
 
-R0 introduces workspace-wide equivalents plus integration, migration, documentation, accessibility, security, and performance commands. The exact implemented command list belongs in `README.md` and CI; future commands are not claimed before they exist.
+`npm run ci` runs the implemented local CI sequence. GitHub CI installs the pinned runtime from `.nvmrc`, adds Chromium before Playwright, publishes defined artifacts, and adds a dependency-diff review. Remote required-check configuration is documented in [`CI.md`](CI.md); it must be evidenced before `CI-01` is verified.
 
 ## R0 Gates: Foundation
 
@@ -40,10 +44,10 @@ R0 introduces workspace-wide equivalents plus integration, migration, documentat
 - `DOC-04`: No active phase-number roadmap conflicts with R0-R11 and CF task IDs.
 - `BASE-01`: Initial source, tests, dependencies, environment, and failures are recorded before architectural changes.
 - `BASE-02`: No secret enters Git history.
-- `WORK-01`: Workspace migration preserves current behavior and commands through root scripts.
-- `CONTRACT-01`: External and persisted payloads have versioned validation and negative fixtures.
-- `ADR-01`: Technology versions, licenses, alternatives, risks, and fallback gates are approved.
-- `CI-01`: Required format, lint, type, unit, integration setup, build, E2E, docs, and dependency checks cannot silently skip.
+- `WS-01`: Workspace migration preserves current behavior and commands through root scripts.
+- `CONTRACT-01`: Identity, decimal, timeframe, candle, quality, workspace, job, and API payloads have versioned validation; each boundary has a negative fixture and the current candle compatibility projection round-trips exactly.
+- `ADR-01`: Exact technology versions, SPDX licenses, source integrity or database-image evidence state, alternatives, risks, install release, and fallback gates are approved in ADRs. Deferred installations remain visibly deferred.
+- `CI-01`: Required format, lint, type, unit, integration setup, build, E2E, docs, dependency, and artifact checks cannot silently skip; the remote branch requires `CI / Required checks` before merge.
 
 ## R1 Gates: Market Data
 

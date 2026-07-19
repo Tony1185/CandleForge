@@ -5,8 +5,8 @@ import {
   nextHistoricalCursor,
   previousHistoricalCursor,
   reconcileCandleUpdates
-} from '../src/market-data/historical.js';
-import { normalizeCandleBatch } from '../src/market-data/quality.js';
+} from '@candleforge/market-data/historical.js';
+import { normalizeCandleBatch } from '@candleforge/market-data/quality.js';
 
 const first = Object.freeze({
   exchange: 'binance',

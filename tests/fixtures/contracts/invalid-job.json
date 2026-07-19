@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "job-1",
+  "kind": "ingestion",
+  "state": "running",
+  "idempotencyKey": "ingestion-1",
+  "attempt": 1,
+  "progress": {
+    "completed": 3,
+    "total": 2
+  },
+  "createdAtUtcMs": 1704067200000,
+  "updatedAtUtcMs": 1704067200001
+}

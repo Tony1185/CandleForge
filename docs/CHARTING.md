@@ -9,7 +9,7 @@ Release authority: [`DELIVERY.md`](DELIVERY.md)
 
 The chart is the primary analytical surface. It renders validated source-scoped candles, volume, indicators, strategy visualizations, historical research markers, alert evidence, data-quality evidence, and CandleForge drawings.
 
-ECharts is used only through a renderer adapter for Canvas lifecycle, device-pixel ratio, axes, grids, clipping, candlesticks, bars, lines, and low-level hit events. CandleForge owns state, viewport semantics, calculations, overlays, drawings, accessibility, controls, styling, and interaction policy.
+ECharts 6.1.0 is the approved target renderer only through a CandleForge-owned adapter for Canvas lifecycle, device-pixel ratio, axes, grids, clipping, candlesticks, bars, lines, and low-level hit events. CandleForge owns state, viewport semantics, calculations, overlays, drawings, accessibility, controls, styling, and interaction policy. The exact license, alternatives, risks, and fallback gates are in [`adr/0003-chart-renderer.md`](adr/0003-chart-renderer.md).
 
 Do not enable ECharts toolbox, stock theme, default legend, default tooltip UI, indicator formulas, or persisted graphic objects.
 

@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "../../.tsbuild/web",
+    "rootDir": "src",
+    "tsBuildInfoFile": "../../.tsbuild/web.tsbuildinfo"
+  },
+  "include": ["src/**/*"],
+  "references": [{ "path": "../../packages/market-data" }]
+}

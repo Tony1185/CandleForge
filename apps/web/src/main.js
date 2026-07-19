@@ -1,19 +1,22 @@
 import './style.css';
-import { aggregateCandles } from './market-data/aggregation.js';
+import { aggregateCandles } from '@candleforge/market-data/aggregation.js';
 import {
   buildPublicCandleStreamRequest,
   loadHistoricalCandles,
   loadPublicInstruments,
   parsePublicCandleStreamMessage
-} from './market-data/adapters.js';
-import { reconcileCandleUpdates } from './market-data/historical.js';
-import { createPublicCandleStream } from './market-data/stream.js';
-import { describeTimeframeProvenance } from './market-data/timeframes.js';
-import { createJsonFetchExecutor, createReadOnlyTransport } from './market-data/transport.js';
+} from '@candleforge/market-data/adapters.js';
+import { reconcileCandleUpdates } from '@candleforge/market-data/historical.js';
+import { createPublicCandleStream } from '@candleforge/market-data/stream.js';
+import { describeTimeframeProvenance } from '@candleforge/market-data/timeframes.js';
+import {
+  createJsonFetchExecutor,
+  createReadOnlyTransport
+} from '@candleforge/market-data/transport.js';
 
 /** @typedef {'binance' | 'okx'} Exchange */
 /** @typedef {{ exchange: Exchange, normalizedInstrument: string, timeframe: string }} Selection */
-/** @typedef {import('./market-data/contracts.js').Candle} Candle */
+/** @typedef {import('@candleforge/market-data/contracts.js').Candle} Candle */
 /** @typedef {{ type: string, openTimeUtcMs?: number, fromUtcMs?: number, toUtcMs?: number, reason?: string, timeframe?: string }} CandleQualityIssue */
 /** @typedef {{ sourceCandles: Candle[], candles: Candle[], issues: CandleQualityIssue[], providerRequest: { url: string }, previousCursor: { exchange: Exchange, beforeOpenTimeUtcMs: number } | null, pages: number }} History */
 /** @typedef {{ normalizedId: string, active: boolean, tickSize: string, quantityStep: string, minimumQuantity: string }} PublicInstrument */

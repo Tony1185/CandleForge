@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-const source = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../apps/web/src/main.js', import.meta.url), 'utf8');
 
 describe('read-only workstation shell', () => {
   it('marks unavailable controls as disabled', () => {
