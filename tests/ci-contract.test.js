@@ -36,8 +36,8 @@ describe('CI contract', () => {
   it('uses a single gate that fails when any required job does not pass', () => {
     expect(packageJson.packageManager).toBe('npm@11.16.0');
     expect(nodeVersion).toBe('24.14.1');
-    expect(workflow).toContain('actions/upload-artifact@v4');
-    expect(workflow).toContain('actions/dependency-review-action@v4');
+    expect(workflow).toContain('actions/upload-artifact@v7');
+    expect(workflow).toContain('actions/dependency-review-action@v5');
     expect(workflow).toContain('required-checks:');
     expect(workflow).toContain('if: ${{ always() }}');
     expect(workflow).toContain('JSON.parse(process.env.RESULTS)');
