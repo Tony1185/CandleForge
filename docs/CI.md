@@ -1,7 +1,7 @@
 # Continuous Integration
 
 Specification status: authoritative R0 CI policy  
-Implementation status: CF-05 implemented; remote required-check enforcement pending  
+Implementation status: remote CI verified; required-check enforcement blocked by repository plan  
 Last reviewed: 2026-07-19  
 Release authority: [`DELIVERY.md`](DELIVERY.md)
 
@@ -37,9 +37,11 @@ npm run deps:check
 
 ## Remote Enforcement
 
-The repository currently has no Git remote, so branch protection cannot be configured or evidenced locally. Before CF-05 can become `verified`, the owner must configure the remote default branch to require `CI / Required checks`, require branches to be up to date before merge, and prohibit bypasses for administrators and automation.
+The private repository is [`Tony1185/CandleForge`](https://github.com/Tony1185/CandleForge). Remote CI passed at [`34d345d`](https://github.com/Tony1185/CandleForge/commit/34d345d) in [run `29697500137`](https://github.com/Tony1185/CandleForge/actions/runs/29697500137). Build, quality, Playwright, and aggregate checks passed; dependency review was correctly skipped because this was a push rather than a pull request.
 
-The workflow itself cannot enforce a branch rule. The required GitHub setting is a deployment-side gate, not a repository file. The owner must record the remote URL, protected branch, required status, and a pull-request proof in CF-05 evidence without exposing secrets.
+GitHub returned HTTP `403` for both branch-protection and ruleset APIs: this private repository must be made public or use GitHub Pro before either feature can be configured. The workflow cannot enforce a branch rule by itself.
+
+Before CF-05 can become `verified`, the owner must keep the repository private and upgrade to GitHub Pro, or explicitly approve making it public. Then configure `main` to require `CI / Required checks`, require branches to be up to date before merge, and prohibit bypasses for administrators and automation. Record the protected branch and a failed-required-job pull-request proof without exposing secrets.
 
 ## Delivery Traceability
 

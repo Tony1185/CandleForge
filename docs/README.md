@@ -73,6 +73,6 @@ After implementation, OpenCode records validation evidence and updates statuses 
 - R0 / CF-02: npm workspace migration verified; capability status remains unchanged
 - R0 / CF-03: shared contract and compatibility bridge verified
 - R0 / CF-04: technology ADR and dependency approval verified
-- R0 / CF-05: CI validation and required-check implementation complete; remote enforcement pending
+- R0 / CF-05: remote CI verified; required-check enforcement blocked by the private repository GitHub plan
 - Every release R1-R11: update active documents before implementation
 - R11 / CF-89: final acceptance audit against this precedence model
