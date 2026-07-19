@@ -67,6 +67,6 @@ After implementation, OpenCode records validation evidence and updates statuses 
 
 ## Delivery Traceability
 
-- R0 / CF-00: establish this documentation system
+- R0 / CF-00-CF-01: establish the documentation system and validated Git baseline
 - Every release R1-R11: update active documents before implementation
 - R11 / CF-89: final acceptance audit against this precedence model

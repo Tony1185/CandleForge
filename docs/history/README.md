@@ -64,6 +64,6 @@ These audits inspected an earlier shell and contain repository observations and 
 ## Delivery Traceability
 
 - R0 / CF-00 created the archive structure and manifest.
-- R0 / CF-01 will bind this archive to the first Git baseline.
+- R0 / CF-01 bound this archive to initial baseline commit `1d01c5c`.
 - R11 / CF-89 will re-verify archive hashes during provenance review.
 - R11 / CF-90 will link new dated release evidence without changing these files.

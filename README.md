@@ -67,8 +67,8 @@ The workspace and service commands will be added by Release R0. Do not infer fut
 
 - Release: R0 Foundation and Governance
 - Tasks: CF-00 through CF-05
-- Completed task: CF-00 documentation consolidation
-- Next task: CF-01 baseline validation and first Git commit, only after explicit approval
+- Completed tasks: CF-00 documentation consolidation; CF-01 baseline validation and initial Git commit
+- Next task: CF-02 workspace migration without behavior change
 - Entry gate: authoritative documents reviewed before architecture changes
 - Exit evidence: [`docs/DELIVERY.md`](docs/DELIVERY.md) and [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)
 

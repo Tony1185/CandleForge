@@ -45,7 +45,7 @@ At most one task should be `in_progress` in a normal OpenCode session.
 
 ## Current Baseline
 
-The repository currently contains a vanilla Vite market-data prototype. Binance and OKX public catalogs, historical candles, streams, basic reconciliation, quality diagnostics, static SVG candles, volume, normalized symbol entry, and fixed watchlist rows are partial foundations. Git has no commits. The target API, worker, PostgreSQL persistence, React application, interactive chart, studies, drawings, strategies, backtests, reports, alerts, webhooks, and multi-series testing are not implemented.
+The repository currently contains a vanilla Vite market-data prototype. Binance and OKX public catalogs, historical candles, streams, basic reconciliation, quality diagnostics, static SVG candles, volume, normalized symbol entry, and fixed watchlist rows are partial foundations. The initial Git baseline is `1d01c5c` on `main`; no remote is configured. The target API, worker, PostgreSQL persistence, React application, interactive chart, studies, drawings, strategies, backtests, reports, alerts, webhooks, and multi-series testing are not implemented.
 
 ## Dependency Chain
 
@@ -94,13 +94,17 @@ Entry criteria: current files can be inspected and existing dependencies are ava
 | Task  | Scope                                                                                                                                                          | Acceptance                                                                                                      | Status   |
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------- |
 | CF-00 | Archive obsolete phase documents unchanged; create authoritative product, architecture, domain, delivery, and acceptance documents with OpenCode traceability  | Active documents agree on scope; archived hashes and replacements are recorded; documentation validation passes | verified |
-| CF-01 | Run complete current validation, inspect secrets and dependencies, record baseline evidence, and create the first Git commit only with explicit owner approval | Clean intentional baseline exists; failures and environment are recorded; no secret is committed                | ready    |
+| CF-01 | Run complete current validation, inspect secrets and dependencies, record baseline evidence, and create the first Git commit only with explicit owner approval | Clean intentional baseline exists; failures and environment are recorded; no secret is committed                | verified |
 | CF-02 | Introduce npm workspaces, TypeScript project references, `apps/` and `packages/`; move the current Vite app without behavioral change                          | Existing application, unit tests, E2E, and build pass from workspace scripts                                    | planned  |
 | CF-03 | Add shared versioned Zod contracts for identity, decimals, timeframes, candles, quality, workspaces, jobs, and API envelopes                                   | Invalid boundary fixtures fail; current data has a tested compatibility projection                              | planned  |
 | CF-04 | Record ADRs and pin approved versions/licenses for React/Vite, Fastify, PostgreSQL, Kysely, pg-boss, ECharts, Zod, and decimal arithmetic                      | Decisions, alternatives, risks, license evidence, and rollback gates are explicit                               | planned  |
 | CF-05 | Expand CI for workspace format, lint, typecheck, unit, integration setup, build, Playwright, documentation links, dependency review, and artifacts             | Pull requests cannot pass while required checks are omitted or silently skipped                                 | planned  |
 
 Exit gate: R0 criteria in `ACCEPTANCE.md` pass and R1 documents have been reviewed before R1 implementation.
+
+## R0 Evidence
+
+- CF-01: [`evidence/R0-CF-01.md`](evidence/R0-CF-01.md) records the validated prototype baseline at commit `1d01c5c`.
 
 ## R1 Durable Multi-Exchange Market Data
 
