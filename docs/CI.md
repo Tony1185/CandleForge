@@ -41,7 +41,7 @@ The public repository is [`Tony1185/CandleForge`](https://github.com/Tony1185/Ca
 
 `main` requires pull requests, the `Required checks` context from GitHub Actions, and a branch current with `main`. Administrator enforcement, conversation resolution, and force-push and deletion protections are enabled. No user, team, app, or administrator bypass is configured.
 
-PR [#1](https://github.com/Tony1185/CandleForge/pull/1) intentionally failed a unit assertion. GitHub marked it `BLOCKED`, and the aggregate `Required checks` job failed. The PR and its branch were closed and deleted after evidence capture. The final CF-05 evidence PR verifies the Dependency Graph-backed dependency-review job after it was enabled.
+PR [#1](https://github.com/Tony1185/CandleForge/pull/1) intentionally failed a unit assertion. GitHub marked it `BLOCKED`, and the aggregate `Required checks` job failed. The PR and its branch were closed and deleted after evidence capture. PR [#2](https://github.com/Tony1185/CandleForge/pull/2) passed all required checks, including Dependency review after Dependency Graph was enabled, and merged at [`29f9a57`](https://github.com/Tony1185/CandleForge/commit/29f9a57).
 
 ## Delivery Traceability
 
