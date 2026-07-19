@@ -1,0 +1,5 @@
+{
+  "status": 200,
+  "headers": { "content-type": "application/json" },
+  "body": [[1704067200000, "42000.0"]]
+}

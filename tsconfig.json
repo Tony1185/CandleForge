@@ -1,0 +1,13 @@
+{
+  "include": ["src/**/*", "tests/**/*.js", "vite.config.js"],
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "strict": true,
+    "target": "ES2024",
+    "types": ["node"]
+  }
+}
