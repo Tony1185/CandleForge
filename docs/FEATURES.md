@@ -9,7 +9,7 @@ This ledger separates target scope from current evidence. A planned document is 
 
 ## R0 Packaging State
 
-CF-02 moved the existing Vite shell and market-data modules into workspace boundaries without changing capability status. The migration evidence is recorded in [`evidence/R0-CF-02.md`](evidence/R0-CF-02.md). CF-03 adds validated V1 boundaries and a current-candle compatibility bridge without changing market-data capability status; evidence is recorded in [`evidence/R0-CF-03.md`](evidence/R0-CF-03.md). CF-04 technology pins are verified decision evidence in [`adr/README.md`](adr/README.md) and do not change capability status. CF-05 remote CI is documented in [`CI.md`](CI.md); required-check enforcement is blocked by the private repository GitHub plan.
+CF-02 moved the existing Vite shell and market-data modules into workspace boundaries without changing capability status. The migration evidence is recorded in [`evidence/R0-CF-02.md`](evidence/R0-CF-02.md). CF-03 adds validated V1 boundaries and a current-candle compatibility bridge without changing market-data capability status; evidence is recorded in [`evidence/R0-CF-03.md`](evidence/R0-CF-03.md). CF-04 technology pins are verified decision evidence in [`adr/README.md`](adr/README.md) and do not change capability status. CF-05 CI validation and required-check enforcement are verified in [`CI.md`](CI.md) and [`evidence/R0-CF-05.md`](evidence/R0-CF-05.md).
 
 ## Status Summary
 

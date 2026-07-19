@@ -1,7 +1,7 @@
 # Continuous Integration
 
 Specification status: authoritative R0 CI policy  
-Implementation status: remote CI verified; required-check enforcement blocked by repository plan  
+Implementation status: CF-05 verified  
 Last reviewed: 2026-07-19  
 Release authority: [`DELIVERY.md`](DELIVERY.md)
 
@@ -37,11 +37,11 @@ npm run deps:check
 
 ## Remote Enforcement
 
-The private repository is [`Tony1185/CandleForge`](https://github.com/Tony1185/CandleForge). Remote CI passed at [`34d345d`](https://github.com/Tony1185/CandleForge/commit/34d345d) in [run `29697500137`](https://github.com/Tony1185/CandleForge/actions/runs/29697500137). Build, quality, Playwright, and aggregate checks passed; dependency review was correctly skipped because this was a push rather than a pull request.
+The public repository is [`Tony1185/CandleForge`](https://github.com/Tony1185/CandleForge). Remote CI passed at [`bfe0712`](https://github.com/Tony1185/CandleForge/commit/bfe0712) in [run `29697610783`](https://github.com/Tony1185/CandleForge/actions/runs/29697610783). Build, quality, Playwright, and aggregate checks passed; dependency review was correctly skipped because this was a push rather than a pull request.
 
-GitHub returned HTTP `403` for both branch-protection and ruleset APIs: this private repository must be made public or use GitHub Pro before either feature can be configured. The workflow cannot enforce a branch rule by itself.
+`main` requires pull requests, the `Required checks` context from GitHub Actions, and a branch current with `main`. Administrator enforcement, conversation resolution, and force-push and deletion protections are enabled. No user, team, app, or administrator bypass is configured.
 
-Before CF-05 can become `verified`, the owner must keep the repository private and upgrade to GitHub Pro, or explicitly approve making it public. Then configure `main` to require `CI / Required checks`, require branches to be up to date before merge, and prohibit bypasses for administrators and automation. Record the protected branch and a failed-required-job pull-request proof without exposing secrets.
+PR [#1](https://github.com/Tony1185/CandleForge/pull/1) intentionally failed a unit assertion. GitHub marked it `BLOCKED`, and the aggregate `Required checks` job failed. The PR and its branch were closed and deleted after evidence capture. The final CF-05 evidence PR verifies the Dependency Graph-backed dependency-review job after it was enabled.
 
 ## Delivery Traceability
 

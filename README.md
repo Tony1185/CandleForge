@@ -85,8 +85,8 @@ TypeScript project references validate each workspace. Declaration-only typechec
 
 - Release: R0 Foundation and Governance
 - Tasks: CF-00 through CF-05
-- Completed tasks: CF-00 documentation consolidation; CF-01 baseline validation and initial Git commit; CF-02 workspace migration without behavior change; CF-03 shared versioned contracts; CF-04 technology ADRs and dependency approval
-- Current task: CF-05 remote CI verified; required-check enforcement blocked by the private repository GitHub plan
+- Completed tasks: CF-00 documentation consolidation; CF-01 baseline validation and initial Git commit; CF-02 workspace migration without behavior change; CF-03 shared versioned contracts; CF-04 technology ADRs and dependency approval; CF-05 CI validation and required-check enforcement
+- Next task: CF-06 versioned candle and stable-instrument contracts
 - Entry gate: authoritative documents reviewed before architecture changes
 - Exit evidence: [`docs/DELIVERY.md`](docs/DELIVERY.md) and [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)
 
