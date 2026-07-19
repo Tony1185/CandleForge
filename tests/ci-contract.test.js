@@ -42,4 +42,8 @@ describe('CI contract', () => {
     expect(workflow).toContain('if: ${{ always() }}');
     expect(workflow).toContain('JSON.parse(process.env.RESULTS)');
   });
+
+  it('intentionally fails to prove branch protection blocks this pull request', () => {
+    expect(true).toBe(false);
+  });
 });
