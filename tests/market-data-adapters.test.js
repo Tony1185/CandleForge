@@ -63,6 +63,12 @@ describe('public market-data adapter contracts', () => {
     expect(okx.url).toContain('bar=4H');
     expect(
       buildHistoricalCandleRequest('binance', {
+        normalizedInstrument: '1000BONK-USDT-PERP',
+        timeframe: '1h'
+      }).url
+    ).toContain('symbol=1000BONKUSDT');
+    expect(
+      buildHistoricalCandleRequest('binance', {
         normalizedInstrument: 'BTC-USDT-PERP',
         timeframe: '1h',
         beforeOpenTimeUtcMs: 1_704_067_199_999

@@ -284,7 +284,7 @@ export async function loadHistoricalCandles(transport, exchange, request) {
 
 /** @param {Exchange} exchange @param {string} normalizedInstrument */
 function toNativeInstrument(exchange, normalizedInstrument) {
-  const match = /^([A-Z]+)-USDT-PERP$/.exec(normalizedInstrument);
+  const match = /^([A-Z0-9]+)-USDT-PERP$/.exec(normalizedInstrument);
   if (!match) throw new Error(`Unsupported normalized instrument: ${normalizedInstrument}.`);
   return exchange === 'binance' ? `${match[1]}USDT` : `${match[1]}-USDT-SWAP`;
 }

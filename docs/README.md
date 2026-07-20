@@ -74,5 +74,6 @@ After implementation, OpenCode records validation evidence and updates statuses 
 - R0 / CF-03: shared contract and compatibility bridge verified
 - R0 / CF-04: technology ADR and dependency approval verified
 - R0 / CF-05: CI validation and required-check enforcement verified
+- R1 / CF-06: CandleV2 and stable-instrument contract migration verified
 - Every release R1-R11: update active documents before implementation
 - R11 / CF-89: final acceptance audit against this precedence model

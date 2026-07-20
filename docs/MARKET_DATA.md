@@ -43,6 +43,17 @@ Decimal strings use canonical non-exponent notation. Authoritative aggregation, 
 
 Volume labels always identify unit and source. Binance and OKX fields are preserved rather than collapsed into one ambiguous `volume` field.
 
+## CF-06 Migration Policy
+
+CF-06 introduces a contract migration without changing provider transport ownership or authoritative arithmetic.
+
+- `instrumentId` is the stable key `<exchange>:<market>:<nativeInstrumentId>`. It uses the provider-native instrument component, not a display symbol.
+- `dataSourceVersion` is the semantic version of the normalized provider mapping. The current Binance USD-M and OKX swap mappings start at `1.0.0`; incompatible mapping changes require a version increment.
+- A candle revision is a positive integer. `isFinal` replaces the prototype's `isComplete`; `receivedAtUtcMs` is required and `providerEventTimeUtcMs` remains optional.
+- Legacy V1 migration derives native IDs only for the supported USDT perpetual/swap identity patterns. It rejects unknown legacy source IDs rather than inventing a stable identity.
+- Legacy Binance `volume` projects to `baseVolume`; legacy OKX `volume` projects to `contractVolume`. A V2-to-V1 projection rejects a candle with no unambiguous compatible volume field.
+- The V1 and flat-current bridges remain explicit compatibility views. New source identity keys use `instrumentId` and `dataSourceVersion`, never a display symbol.
+
 ## Timeframes
 
 Timeframes are one of:
@@ -138,12 +149,13 @@ Decimal.js 10.6.0 is the approved future arithmetic dependency in [`adr/0004-con
 
 ## Current Workspace Boundary
 
-CF-02 places the existing provider parsing, aggregation, quality, historical, stream, timeframe, transport, and candle modules in `packages/market-data`. The package remains framework-independent and keeps the prototype behavior unchanged. CF-03 adds V1 validation and a tested compatibility bridge around the current flat candle shape. It does not claim the future `CandleV2` fields or decimal-arithmetic policy.
+CF-02 places the existing provider parsing, aggregation, quality, historical, stream, timeframe, transport, and candle modules in `packages/market-data`. The package remains framework-independent and keeps the prototype behavior unchanged. CF-03 adds V1 validation and a tested compatibility bridge around the current flat candle shape. CF-06 establishes the V2 migration boundary while retaining explicit V1 and flat-current projections; decimal arithmetic remains CF-08 work.
 
 ## Delivery Traceability
 
 - R0 / CF-02: framework-independent market-data workspace package with behavior preserved
 - R0 / CF-03: shared source, decimal, and timeframe contracts
+- R1 / CF-06: stable instrument identity, CandleV2, and compatibility migration
 - R1 / CF-06-CF-17: CandleV2, timeframes, decimals, adapters, lifecycle, persistence, worker, API, and cutover
 - R3 / CF-30-CF-31: chart quality and volume projections
 - R7 / CF-56: immutable snapshot implementation

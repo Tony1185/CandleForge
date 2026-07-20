@@ -1,7 +1,7 @@
 # CandleForge
 
 Specification status: authoritative entrypoint  
-Implementation status: npm workspace prototype with versioned contract validation  
+Implementation status: npm workspace prototype with verified CF-06 CandleV2 contract migration  
 Last reviewed: 2026-07-19  
 Release authority: [`docs/DELIVERY.md`](docs/DELIVERY.md)
 
@@ -11,7 +11,7 @@ The target product covers professional charting workflows without copying Tradin
 
 ## Current State
 
-The current npm workspace preserves the Vite prototype: partial Binance USD-M and OKX swap catalogs, historical and public-stream candles, source-aware reconciliation, candle-quality diagnostics, static SVG candlesticks, basic volume, basic symbol entry, and a fixed watchlist. Shared V1 contracts validate the existing flat candle boundary through a compatibility bridge. The product does not yet provide the target full-stack architecture or the planned interactive chart, indicators, drawings, strategies, backtests, reports, durable alerts, webhooks, or multi-series testing.
+The current npm workspace preserves the Vite prototype: partial Binance USD-M and OKX swap catalogs, historical and public-stream candles, source-aware reconciliation, candle-quality diagnostics, static SVG candlesticks, basic volume, basic symbol entry, and a fixed watchlist. Shared V1 contracts validate the existing flat candle boundary through a compatibility bridge while CF-06 introduces its V2 migration contract. The product does not yet provide the target full-stack architecture or the planned interactive chart, indicators, drawings, strategies, backtests, reports, durable alerts, webhooks, or multi-series testing.
 
 Use [`docs/FEATURES.md`](docs/FEATURES.md) for the evidence-based capability status. Planning documents never count as implementation evidence.
 
@@ -83,10 +83,10 @@ TypeScript project references validate each workspace. Declaration-only typechec
 
 ## Delivery Traceability
 
-- Release: R0 Foundation and Governance
-- Tasks: CF-00 through CF-05
+- Release: R1 Durable Multi-Exchange Market Data
+- Completed task: CF-06 versioned candle and stable-instrument contracts
 - Completed tasks: CF-00 documentation consolidation; CF-01 baseline validation and initial Git commit; CF-02 workspace migration without behavior change; CF-03 shared versioned contracts; CF-04 technology ADRs and dependency approval; CF-05 CI validation and required-check enforcement
-- Next task: CF-06 versioned candle and stable-instrument contracts
+- Next task: CF-07 timeframe definitions and capability evidence
 - Entry gate: authoritative documents reviewed before architecture changes
 - Exit evidence: [`docs/DELIVERY.md`](docs/DELIVERY.md) and [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)
 

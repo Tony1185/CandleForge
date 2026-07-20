@@ -34,7 +34,7 @@ npm run docs:check
 npm run deps:check
 ```
 
-`npm run ci` runs the implemented local CI sequence. GitHub CI installs the pinned runtime from `.nvmrc`, adds Chromium before Playwright, publishes defined artifacts, and adds a dependency-diff review. Remote required-check configuration is documented in [`CI.md`](CI.md); it must be evidenced before `CI-01` is verified.
+`npm run ci` runs the implemented local CI sequence. GitHub CI installs the pinned runtime from `.nvmrc`, adds Chromium before Playwright, publishes defined artifacts, and adds a dependency-diff review. Remote required-check evidence is recorded in [`CI.md`](CI.md) and [`evidence/R0-CF-05.md`](evidence/R0-CF-05.md).
 
 ## R0 Gates: Foundation
 

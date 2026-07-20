@@ -103,7 +103,7 @@ CF-02 establishes only `apps/web` and `packages/market-data`, preserving the cur
 
 Boundary payloads use versioned Zod schemas. Domain code uses TypeScript types produced or mirrored from those schemas.
 
-CF-03 establishes `packages/contracts` and a compatibility bridge for the existing flat prototype candle shape. V1 schemas cover identity, decimal strings, timeframes, candles, quality issues, workspace revisions, jobs, and API or WebSocket envelopes. It does not introduce `CandleV2`, provider-wire schemas, persistence models, API routes, worker jobs, or workspace runtime behavior.
+CF-03 establishes `packages/contracts` and a compatibility bridge for the existing flat prototype candle shape. V1 schemas cover identity, decimal strings, timeframes, candles, quality issues, workspace revisions, jobs, and API or WebSocket envelopes. CF-06 establishes `CandleV2` with stable instrument IDs, source versions, revision/finality fields, and an explicit compatibility projection. Provider-wire schemas, persistence models, API routes, worker jobs, and workspace runtime behavior remain later tasks.
 
 Core identities include:
 
