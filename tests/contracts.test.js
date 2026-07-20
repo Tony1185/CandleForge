@@ -4,6 +4,7 @@ import {
   ApiEnvelopeV1Schema,
   CandleQualityIssueV1Schema,
   CandleV1Schema,
+  CandleV2Schema,
   DecimalStringV1Schema,
   JobV1Schema,
   SeriesIdentityV1Schema,
@@ -24,6 +25,7 @@ describe('versioned boundary contracts', () => {
       false
     );
     expect(CandleV1Schema.safeParse(fixture('invalid-candle.json')).success).toBe(false);
+    expect(CandleV2Schema.safeParse(fixture('invalid-candle-v2.json')).success).toBe(false);
     expect(CandleQualityIssueV1Schema.safeParse(fixture('invalid-quality.json')).success).toBe(
       false
     );

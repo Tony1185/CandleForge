@@ -1,7 +1,7 @@
 # OpenCode Delivery Plan
 
 Specification status: authoritative release plan  
-Implementation status: R0 in progress; R1-R11 planned  
+Implementation status: R0 verified; R1 in progress; R2-R11 planned  
 Last reviewed: 2026-07-19  
 Release authority: this document  
 Plan owner: CandleForge owner working through OpenCode
@@ -46,7 +46,7 @@ At most one task should be `in_progress` in a normal OpenCode session.
 
 ## Current Baseline
 
-The repository currently contains an npm workspace Vite market-data prototype. `apps/web` contains the Vite shell; `packages/contracts` contains versioned Zod boundaries and the current-candle compatibility bridge; `packages/market-data` contains the framework-independent provider and candle modules; root scripts preserve existing validation, build, preview, and test workflows. Binance and OKX public catalogs, historical candles, streams, basic reconciliation, quality diagnostics, static SVG candles, volume, normalized symbol entry, and fixed watchlist rows are partial foundations. The initial Git baseline is `1d01c5c` on `main`; no remote is configured. The target API, worker, PostgreSQL persistence, React application, interactive chart, studies, drawings, strategies, backtests, reports, alerts, webhooks, and multi-series testing are not implemented.
+The repository currently contains an npm workspace Vite market-data prototype. `apps/web` contains the Vite shell; `packages/contracts` contains versioned Zod boundaries and the current-candle compatibility bridge; `packages/market-data` contains the framework-independent provider and candle modules; root scripts preserve existing validation, build, preview, and test workflows. Binance and OKX public catalogs, historical candles, streams, basic reconciliation, quality diagnostics, static SVG candles, volume, normalized symbol entry, and fixed watchlist rows are partial foundations. `main` is protected by the required GitHub Actions gate at `Tony1185/CandleForge`; PostgreSQL 18.4 accepts local development connections on port 5433. The target API, worker, PostgreSQL persistence, React application, interactive chart, studies, drawings, strategies, backtests, reports, alerts, webhooks, and multi-series testing are not implemented.
 
 ## Dependency Chain
 
@@ -71,8 +71,8 @@ R4 UI work may overlap late R3 work after chart and workspace contracts stabiliz
 
 | Release | Outcome                                          | Tasks       | Estimate    | Status      |
 | ------- | ------------------------------------------------ | ----------- | ----------- | ----------- |
-| R0      | Foundation and governance                        | CF-00-CF-05 | 2-3 weeks   | in progress |
-| R1      | Durable multi-exchange market data               | CF-06-CF-17 | 5-8 weeks   | planned     |
+| R0      | Foundation and governance                        | CF-00-CF-05 | 2-3 weeks   | verified    |
+| R1      | Durable multi-exchange market data               | CF-06-CF-17 | 5-8 weeks   | in progress |
 | R2      | React, API, and worker cutover                   | CF-18-CF-23 | 4-6 weeks   | planned     |
 | R3      | Interactive chart and volume                     | CF-24-CF-32 | 7-10 weeks  | planned     |
 | R4      | Search, watchlists, and workspaces               | CF-33-CF-38 | 4-6 weeks   | planned     |
@@ -109,7 +109,7 @@ Exit gate: R0 criteria in `ACCEPTANCE.md` pass and R1 documents have been review
 - CF-02: [`evidence/R0-CF-02.md`](evidence/R0-CF-02.md) records the validated npm workspace migration.
 - CF-03: [`evidence/R0-CF-03.md`](evidence/R0-CF-03.md) records versioned contract and compatibility-bridge validation.
 - CF-04: [`evidence/R0-CF-04.md`](evidence/R0-CF-04.md) records the approved technology baseline and evidence state.
-- CF-05: [`evidence/R0-CF-05.md`](evidence/R0-CF-05.md) records the CI implementation and remote-enforcement blocker.
+- CF-05: [`evidence/R0-CF-05.md`](evidence/R0-CF-05.md) records CI validation and required-check enforcement.
 
 ## R1 Durable Multi-Exchange Market Data
 
@@ -117,20 +117,24 @@ Objective: preserve and harden current Binance/OKX logic, move authoritative con
 
 Entry criteria: R0 verified; PostgreSQL development environment and numeric policy approved.
 
-| Task  | Scope                                                                                                                                     | Acceptance                                                                                       | Status  |
-| ----- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------- |
-| CF-06 | Implement `CandleV2`, stable instrument IDs, source versions, revision/finality fields, and compatibility projection                      | Existing fixtures migrate without identity mixing; numeric-prefixed valid assets are supported   | planned |
-| CF-07 | Implement fixed, UTC calendar-week, and UTC calendar-month timeframe definitions and provider capability evidence                         | Monday/week, month, DST-independent UTC, native, aggregated, and unsupported fixtures pass       | planned |
-| CF-08 | Replace aggregation and authoritative comparisons with canonical decimal arithmetic                                                       | No authoritative aggregate uses binary floating point; rounding and serialization fixtures pass  | planned |
-| CF-09 | Split Binance and OKX catalogs, REST, stream parsing, and transport into typed provider adapters                                          | Frozen current fixtures remain equivalent; malformed and changed-provider fixtures fail safely   | planned |
-| CF-10 | Preserve base, quote, contract, taker, and trade-count fields with explicit units                                                         | Provider mappings and chart/API labels cannot confuse incompatible volume units                  | planned |
-| CF-11 | Validate stream event type, symbol, channel, interval, source, and finality transitions                                                   | Mismatched payloads cannot mutate a series; final candles cannot regress                         | planned |
-| CF-12 | Implement provider heartbeat, lifetime, reconnect, resubscription, ownership, quota, and shutdown policies                                | Flapping, stale, heartbeat, reconnect-exhaustion, and graceful-shutdown tests pass               | planned |
-| CF-13 | Implement revision-aware reconciliation and complete missed-range recovery                                                                | Long outages recover all missing pages without duplicates or silent conflicts                    | planned |
-| CF-14 | Add PostgreSQL migrations and repositories for instruments, series, revisions, quality, watermarks, snapshots, jobs, and runtime versions | Disposable-database constraints, concurrency, and migration tests pass                           | planned |
-| CF-15 | Implement worker catalog refresh and historical ingestion                                                                                 | Fixture and optional live-smoke ingestion persist exact revisions and watermarks                 | planned |
-| CF-16 | Implement worker public streams, REST reconciliation, database notifications, and health evidence                                         | One owner controls each subscription; API-readable health and lag are accurate                   | planned |
-| CF-17 | Implement validated market capability, instrument, candle, quality REST routes and browser WebSocket fanout                               | API pagination, revision sequence, source identity, auth boundary, and reconciliation tests pass | planned |
+| Task  | Scope                                                                                                                                     | Acceptance                                                                                       | Status   |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------- |
+| CF-06 | Implement `CandleV2`, stable instrument IDs, source versions, revision/finality fields, and compatibility projection                      | Existing fixtures migrate without identity mixing; numeric-prefixed valid assets are supported   | verified |
+| CF-07 | Implement fixed, UTC calendar-week, and UTC calendar-month timeframe definitions and provider capability evidence                         | Monday/week, month, DST-independent UTC, native, aggregated, and unsupported fixtures pass       | planned  |
+| CF-08 | Replace aggregation and authoritative comparisons with canonical decimal arithmetic                                                       | No authoritative aggregate uses binary floating point; rounding and serialization fixtures pass  | planned  |
+| CF-09 | Split Binance and OKX catalogs, REST, stream parsing, and transport into typed provider adapters                                          | Frozen current fixtures remain equivalent; malformed and changed-provider fixtures fail safely   | planned  |
+| CF-10 | Preserve base, quote, contract, taker, and trade-count fields with explicit units                                                         | Provider mappings and chart/API labels cannot confuse incompatible volume units                  | planned  |
+| CF-11 | Validate stream event type, symbol, channel, interval, source, and finality transitions                                                   | Mismatched payloads cannot mutate a series; final candles cannot regress                         | planned  |
+| CF-12 | Implement provider heartbeat, lifetime, reconnect, resubscription, ownership, quota, and shutdown policies                                | Flapping, stale, heartbeat, reconnect-exhaustion, and graceful-shutdown tests pass               | planned  |
+| CF-13 | Implement revision-aware reconciliation and complete missed-range recovery                                                                | Long outages recover all missing pages without duplicates or silent conflicts                    | planned  |
+| CF-14 | Add PostgreSQL migrations and repositories for instruments, series, revisions, quality, watermarks, snapshots, jobs, and runtime versions | Disposable-database constraints, concurrency, and migration tests pass                           | planned  |
+| CF-15 | Implement worker catalog refresh and historical ingestion                                                                                 | Fixture and optional live-smoke ingestion persist exact revisions and watermarks                 | planned  |
+| CF-16 | Implement worker public streams, REST reconciliation, database notifications, and health evidence                                         | One owner controls each subscription; API-readable health and lag are accurate                   | planned  |
+| CF-17 | Implement validated market capability, instrument, candle, quality REST routes and browser WebSocket fanout                               | API pagination, revision sequence, source identity, auth boundary, and reconciliation tests pass | planned  |
+
+Evidence:
+
+- CF-06: [`evidence/R1-CF-06.md`](evidence/R1-CF-06.md) records CandleV2 migration, stable identity, and PostgreSQL readiness validation.
 
 Exit gate: durable market-data criteria pass; the current browser still works through a temporary mode; R2 cutover plan is reviewed.
 

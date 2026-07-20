@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "series": {
+    "schemaVersion": 2,
+    "exchange": "binance",
+    "market": "usdt_perpetual",
+    "instrumentId": "binance:usdt_perpetual:BTCUSDT",
+    "timeframe": "1h",
+    "dataSourceId": "binance-public-usdm",
+    "dataSourceVersion": "1.0.0"
+  },
+  "openTimeUtcMs": 1704067200000,
+  "closeTimeUtcMs": 1704070799999,
+  "open": "42000.0",
+  "high": "42100.0",
+  "low": "41900.0",
+  "close": "42050.0",
+  "baseVolume": "12.5",
+  "isFinal": true,
+  "revision": 1
+}
